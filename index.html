@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolo de Acesso Stark</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Fundo de Partículas -->
+    <canvas id="particle-canvas"></canvas>
+    
+    <!-- Efeito de Brilho do Mouse -->
+    <div class="cursor-glow" id="cursor-glow"></div>
+
+    <!-- TELA INICIAL: Scanner -->
+    <div id="scanner-overlay" class="scanner-overlay">
+        <div class="scanner-content">
+            <div class="scanner-circle"></div>
+            <div class="scanner-line"></div>
+            <div class="status-text" id="status-text">INICIANDO...</div>
+        </div>
+    </div>
+
+    <!-- INTERFACE PRINCIPAL (Oculta inicialmente) -->
+    <main id="main-ui" class="hidden">
+        
+        <!-- Elementos HUD Decorativos -->
+        <div class="hud-frame hud-top-left"></div>
+        <div class="hud-frame hud-top-right"></div>
+        <div class="hud-frame hud-bottom-left"></div>
+        <div class="hud-frame hud-bottom-right"></div>
+        <div class="scanlines"></div>
+
+        <!-- Anéis Holográficos Giratórios (Ao redor do form) -->
+        <div class="holo-ring-container">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+        </div>
+
+        <!-- Painel de Login Central -->
+        <div class="login-panel">
+            <header class="panel-header">
+                <div class="protocol-title">PROTOCOLO DE ACESSO</div>
+                <div class="system-id">SYS ID: SRK-42</div>
+            </header>
+            
+            <form id="login-form" autocomplete="off">
+                <div class="input-group">
+                    <label for="username">USUÁRIO / E-MAIL</label>
+                    <input type="text" id="username" name="username" required spellcheck="false">
+                    <span class="input-bar"></span>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">SENHA DE SEGURANÇA</label>
+                    <input type="password" id="password" name="password" required>
+                    <span class="input-bar"></span>
+                    <div class="encryption-status" id="encryption-status"></div>
+                </div>
+
+                <div class="biometric-sim">
+                    <svg viewBox="0 0 100 100" class="fingerprint-icon">
+                        <path d="M50,10 A40,40 0 0,1 90,50 M30,20 A35,35 0 0,1 85,60 M20,40 A30,30 0 0,1 80,70 M15,60 A25,25 0 0,1 75,80 M50,30 A20,20 0 0,1 70,50 A20,20 0 0,1 50,70 A20,20 0 0,1 30,50 A20,20 0 0,1 50,30" stroke="#00D9FF" stroke-width="2" fill="none"/>
+                    </svg>
+                    <span>AGUARDANDO BIOMETRIA (SIMULAÇÃO)</span>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submit-btn">
+                    <span class="btn-text">AUTENTICAR</span>
+                    <div class="btn-glitch"></div>
+                </button>
+            </form>
+            
+            <!-- Barra de Progresso de Autenticação -->
+            <div class="auth-progress-container hidden" id="auth-progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="auth-status-msg" id="auth-status-msg">PROCESSANDO...</div>
+            </div>
+        </div>
+
+        <!-- Painel do Assistente IA (Canto inferior direito) -->
+        <aside class="ai-assistant-panel">
+            <div class="ai-header">
+                <span class="ai-core-icon"></span>
+                SISTEMA OPERACIONAL ATIVO
+            </div>
+            <div class="ai-messages" id="ai-messages">
+                <!-- Mensagens inseridas via JS -->
+            </div>
+        </aside>
+
+        <!-- Indicadores de Dados Fictícios (Esquerda) -->
+        <aside class="data-stream">
+            <div>CORE_TEMP: 32°C</div>
+            <div>NET_STATUS: SECURE</div>
+            <div>THREAT_LEVEL: ZERO</div>
+        </aside>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

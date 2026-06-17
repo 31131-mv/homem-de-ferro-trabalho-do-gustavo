@@ -1,0 +1,405 @@
+/* --- Configurações Básicas & Paleta --- */
+:root {
+    --bg-color: #050A14;
+    --neon-blue: #00D9FF;
+    --light-blue: #4FC3F7;
+    --white: #E0F7FA;
+    --dark-blue: #0A192F;
+    --error-red: #FF3030;
+    --success-green: #00FF41;
+    --font-family: 'Orbitron', 'Roboto Mono', monospace; /* Fallbacks */
+}
+
+/* Importando fonte futurista (opcional, mas recomendado) */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono:wght@300;400&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: default; /* Força o cursor padrão, JS muda no hover */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--white);
+    font-family: var(--font-family);
+    height: 100vh;
+    overflow: hidden;
+    user-select: none; /* Previne seleção de texto para parecer interface */
+}
+
+.hidden { display: none !important; }
+
+/* --- Canvas de Partículas --- */
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* --- Efeito Glow do Mouse --- */
+.cursor-glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0, 217, 255, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+}
+
+/* --- Efeito Scanlines (Linhas de TV antiga) --- */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 50%,
+        rgba(0, 0, 0, 0.1) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* --- TELA INICIAL: Scanner --- */
+.scanner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.scanner-content {
+    text-align: center;
+    position: relative;
+}
+
+.scanner-circle {
+    width: 150px;
+    height: 150px;
+    border: 2px solid var(--dark-blue);
+    border-top: 2px solid var(--neon-blue);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+}
+
+.scanner-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 150px;
+    height: 2px;
+    background: var(--neon-blue);
+    box-shadow: 0 0 10px var(--neon-blue);
+    animation: scanVertical 2s ease-in-out infinite;
+}
+
+.status-text {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    color: var(--neon-blue);
+    text-shadow: 0 0 5px var(--neon-blue);
+}
+
+/* --- INTERFACE PRINCIPAL --- */
+#main-ui {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeInUI 1s ease-out;
+}
+
+/* Molduras HUD */
+.hud-frame {
+    position: absolute;
+    border: 1px solid rgba(0, 217, 255, 0.2);
+    pointer-events: none;
+}
+.hud-top-left { top: 20px; left: 20px; width: 100px; height: 100px; border-right: none; border-bottom: none; }
+.hud-top-right { top: 20px; right: 20px; width: 100px; height: 100px; border-left: none; border-bottom: none; }
+.hud-bottom-left { bottom: 20px; left: 20px; width: 100px; height: 100px; border-right: none; border-top: none; }
+.hud-bottom-right { bottom: 20px; right: 20px; width: 100px; height: 100px; border-left: none; border-top: none; }
+
+/* Anéis Holográficos Decorativos */
+.ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 217, 255, 0.1);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+.ring-1 { width: 500px; height: 500px; border-dasharray: 10 5; animation: spin 20s linear infinite; }
+.ring-2 { width: 550px; height: 550px; border-top: 2px solid rgba(0, 217, 255, 0.2); animation: spinReverse 15s linear infinite; }
+.ring-3 { width: 450px; height: 450px; border-left: 2px solid rgba(0, 217, 255, 0.15); animation: spin 10s linear infinite; }
+
+/* --- Painel de Login Central --- */
+.login-panel {
+    background: rgba(10, 25, 47, 0.6);
+    width: 90%;
+    max-width: 400px;
+    padding: 30px;
+    border: 1px solid rgba(0, 217, 255, 0.3);
+    border-radius: 5px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(0, 217, 255, 0.1);
+    position: relative;
+    z-index: 10;
+}
+
+.panel-header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+    padding-bottom: 10px;
+}
+
+.protocol-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--white);
+}
+
+.system-id {
+    font-size: 0.8rem;
+    color: var(--light-blue);
+    opacity: 0.7;
+    margin-top: 5px;
+}
+
+/* Inputs */
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--light-blue);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.input-group input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 217, 255, 0.2);
+    padding: 12px 15px;
+    color: var(--white);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 1rem;
+    transition: all 0.3s;
+    border-radius: 3px;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+}
+
+/* Mensagem de Criptografia */
+.encryption-status {
+    height: 15px;
+    font-size: 0.7rem;
+    color: var(--success-green);
+    margin-top: 5px;
+    font-family: 'Roboto Mono', monospace;
+    letter-spacing: 1px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* Biometria Simulada */
+.biometric-sim {
+    display: flex;
+    align-items: center;
+    font-size: 0.7rem;
+    color: rgba(224, 247, 250, 0.5);
+    margin-bottom: 20px;
+    border: 1px solid rgba(0, 217, 255, 0.1);
+    padding: 10px;
+    border-radius: 3px;
+}
+
+.fingerprint-icon {
+    width: 25px;
+    height: 25px;
+    margin-right: 10px;
+}
+
+/* Botão Enviar */
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: transparent;
+    border: 2px solid var(--neon-blue);
+    color: var(--neon-blue);
+    font-family: var(--font-family);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+.submit-btn:hover {
+    background: rgba(0, 217, 255, 0.1);
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.5);
+    text-shadow: 0 0 5px var(--white);
+}
+
+/* Barra de Progresso */
+.auth-progress-container {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(0, 217, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--neon-blue);
+    box-shadow: 0 0 10px var(--neon-blue);
+    transition: width 0.1s linear;
+}
+
+.auth-status-msg {
+    font-size: 0.8rem;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+/* Classes de Sucesso/Erro via JS */
+.text-success { color: var(--success-green) !important; text-shadow: 0 0 5px var(--success-green); }
+.text-error { color: var(--error-red) !important; text-shadow: 0 0 5px var(--error-red); }
+
+/* --- Painel da IA (Canto) --- */
+.ai-assistant-panel {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    width: 250px;
+    border: 1px solid rgba(0, 217, 255, 0.2);
+    background: rgba(10, 25, 47, 0.8);
+    padding: 15px;
+    font-family: 'Roboto Mono', monospace;
+    border-radius: 3px;
+    pointer-events: none;
+}
+
+.ai-header {
+    font-size: 0.8rem;
+    color: var(--light-blue);
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+}
+
+.ai-core-icon {
+    width: 12px;
+    height: 12px;
+    background: var(--neon-blue);
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 10px var(--neon-blue);
+    animation: pulseGlow 2s infinite;
+}
+
+.ai-messages {
+    font-size: 0.75rem;
+    color: rgba(224, 247, 250, 0.8);
+    height: 80px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column-reverse; /* Novas mensagens em baixo */
+}
+
+.ai-msg { margin-bottom: 4px; }
+.ai-msg::before { content: "> "; color: var(--neon-blue); }
+
+/* --- Indicadores de Dados (Esquerda) --- */
+.data-stream {
+    position: absolute;
+    left: 30px;
+    bottom: 30px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--dark-blue); /* Mais discreto */
+    pointer-events: none;
+}
+
+/* --- KEYFRAMES (Animações) --- */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spinReverse { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+@keyframes scanVertical {
+    0%, 100% { top: 0; opacity: 1; }
+    50% { top: 150px; opacity: 0.5; }
+}
+
+@keyframes fadeInUI {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 1; box-shadow: 0 0 10px var(--neon-blue); }
+    50% { opacity: 0.5; box-shadow: 0 0 2px var(--neon-blue); }
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+    .ring { display: none; } /* Remove anéis grandes no mobile */
+    
+    .ai-assistant-panel {
+        width: calc(100% - 40px);
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+    }
+    
+    .login-panel {
+        padding: 20px;
+        margin-bottom: 120px; /* Espaço para o painel da IA */
+    }
+    
+    .hud-frame { display: none; }
+}
